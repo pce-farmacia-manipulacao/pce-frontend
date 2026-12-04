@@ -1,0 +1,171 @@
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Lado Esquerdo (Verde) */
+.login-left {
+  flex: 1;
+  background-color: #4a7c22; /* Verde do Figma */
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.login-left h1 {
+  font-size: 3rem;
+  margin-bottom: 0;
+}
+
+.login-left h2 {
+  font-size: 1.8rem;
+  color: #fcd65d; /* Amarelo */
+  font-weight: 400;
+  margin-top: 5px;
+}
+
+.login-left .text-area h3 {
+  font-size: 1.5rem;
+  max-width: 400px;
+  margin-bottom: 30px;
+}
+
+.login-left ul {
+  list-style: none;
+  padding: 0;
+}
+
+.login-left ul li {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #fcd65d;
+}
+
+/* Lado Direito (Amarelo) */
+.login-right {
+  flex: 1;
+  background-color: #fcd65d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  background-color: #f39c12; /* Laranja do card */
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.login-card h2 {
+  color: #1a3d7c; /* Azul escuro */
+  margin-top: 0;
+}
+
+.login-card p {
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  color: #1a3d7c;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.input-group input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.forgot-password {
+  display: block;
+  color: #1a3d7c;
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background-color: #1a3d7c; /* Azul do botão */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #112a59;
+}
+
+.divider {
+  text-align: center;
+  margin: 20px 0;
+  border-bottom: 1px solid #ccc;
+  line-height: 0.1em;
+}
+
+.divider span {
+  background: #f39c12;
+  padding: 0 10px;
+  color: #1a3d7c;
+  font-size: 0.9rem;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px;
+  background-color: transparent;
+  color: #1a3d7c;
+  border: 2px solid #1a3d7c;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.lgpd-text {
+  font-size: 0.75rem;
+  text-align: center;
+  color: #444;
+  margin-bottom: 0;
+}
+
+.pharmacist-link {
+  margin-top: 20px;
+  color: #1a3d7c;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.error-message {
+  background-color: #ffcccc;
+  color: #cc0000;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  text-align: center;
+}
