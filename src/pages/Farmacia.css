@@ -1,0 +1,54 @@
+.farmacia-container { min-height: 100vh; background-color: #f4f6f8; font-family: 'Segoe UI', Tahoma, sans-serif; }
+.header-farmacia { background-color: #1a3d7c; color: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+
+.kanban-board {
+  display: flex;
+  gap: 20px;
+  padding: 20px 40px;
+  overflow-x: auto;
+  height: calc(100vh - 80px);
+}
+
+.kanban-column {
+  flex: 1;
+  min-width: 300px;
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+}
+
+.kanban-column h3 {
+  margin: 0 0 10px 0;
+  color: #1a3d7c;
+  font-size: 1.1rem;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 10px;
+}
+
+.kanban-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border-left: 4px solid #f39c12;
+}
+
+.kanban-card h4 { margin: 0 0 5px 0; color: #1a3d7c; font-size: 1rem; }
+.kanban-card p { margin: 0 0 10px 0; color: #666; font-size: 0.85rem; }
+
+.kanban-card button {
+  width: 100%;
+  padding: 8px;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.kanban-card button:hover { opacity: 0.8; }

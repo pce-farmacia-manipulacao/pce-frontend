@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
-import './Login.css'; // Vamos criar esse CSS logo abaixo
+import './Login.css';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -20,8 +20,12 @@ export default function Login() {
       localStorage.setItem('@Homeo:token', response.data.token);
       localStorage.setItem('@Homeo:user', JSON.stringify(response.data.user));
 
-      // Redireciona para a área do cliente (T02)
-      navigate('/area-cliente');
+     // Verifica o papel do usuário e redireciona para a tela correta
+      if (response.data.user.role === 'FARMACEUTICO') {
+        navigate('/painel-farmaceutico');
+      } else {
+        navigate('/area-cliente');
+      }
     } catch (err) {
       setError(err.response?.data?.error || 'Erro ao fazer login. Tente novamente.');
     }
@@ -86,7 +90,7 @@ export default function Login() {
           </div>
 
           {/* O botão de criar conta pode levar para uma futura Tela de Cadastro */}
-          <button className="btn-secondary" onClick={() => alert('Tela de cadastro em construção!')}>
+          <button className="btn-secondary" onClick={() => navigate('/cadastro')}>
             Criar conta
           </button>
 

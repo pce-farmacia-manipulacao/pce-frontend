@@ -22,6 +22,11 @@ export default function Cupons() {
     fetchCoupons();
   }, []);
 
+  const handleAtivarCupom = (couponCode) => {
+    localStorage.setItem('@Homeo:activeCoupon', couponCode);
+    alert(`Cupom ${couponCode} ativado para sua próxima compra!`);
+  };
+
   return (
     <div className="cupons-container">
       <header className="header">
@@ -43,6 +48,7 @@ export default function Cupons() {
                 <span>Válido até: {new Date(coupon.expiresAt).toLocaleDateString('pt-BR')}</span>
               </div>
               <div className="coupon-icon">🎟️</div>
+              <button onClick={() => handleAtivarCupom(coupon.code)}>Ativar</button>
             </div>
           ))}
           {coupons.length === 0 && <p>Nenhum cupom disponível no momento.</p>}

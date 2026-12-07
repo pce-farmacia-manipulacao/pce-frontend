@@ -39,27 +39,34 @@ export default function Historico() {
   const formatCurrency = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 
   // Função para confirmar a repetição no Backend
-  const handleRepeatOrder = async () => {
+    const handleRepeatOrder = async () => {
     setRepeatError('');
     setRepeatSuccess('');
     
     try {
       const token = localStorage.getItem('@Homeo:token');
-      const response = await api.post(`/orders/${selectedOrder.id}/repeat`, {}, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
       
-      setRepeatSuccess('Pedido repetido com sucesso! O farmacêutico fará a validação.');
+      // Pega o cupom que foi ativado na tela de Cupons
+      const activeCoupon = localStorage.getItem('@Homeo:activeCoupon'); 
+
+      // Envia o cupom no corpo da requisição
+      const response = await api.post(`/orders/${selectedOrder.id}/repeat`, 
+        { couponCode: activeCoupon }, // <-- Enviando o cupom
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
       
-      // Atualiza a lista após 2 segundos e fecha o modal
+      // Limpa o cupom do navegador, pois já foi usado
+      localStorage.removeItem('@Homeo:activeCoupon');
+
+      setRepeatSuccess(`Pedido repetido com sucesso! ${activeCoupon ? 'Cupom aplicado.' : ''}`);
+      
       setTimeout(() => {
         setSelectedOrder(null);
         setRepeatSuccess('');
-        fetchHistory(); // Recarrega o histórico
+        fetchHistory();
       }, 3000);
       
     } catch (err) {
-      // Se cair na regra de negócio (receita vencida), mostra o erro
       setRepeatError(err.response?.data?.error || 'Erro ao repetir pedido.');
     }
   };

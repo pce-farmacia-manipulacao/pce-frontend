@@ -7,13 +7,11 @@ export default function AreaCliente() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Pega os dados do usuário salvos no login
     const userJson = localStorage.getItem('@Homeo:user');
     if (userJson) {
       const user = JSON.parse(userJson);
-      setUserName(user.name.split(' ')[0]); // Pega só o primeiro nome
+      setUserName(user.name.split(' ')[0]);
     } else {
-      // Se não tiver usuário logado, volta pro login
       navigate('/');
     }
   }, [navigate]);
@@ -26,9 +24,7 @@ export default function AreaCliente() {
   return (
     <div className="area-container">
       <header className="header">
-        <div className="logo">
-          <h1>Homeofórmula</h1>
-        </div>
+        <div className="logo"><h1>Homeofórmula</h1></div>
         <div className="user-info">
           <span>Olá, {userName}</span>
           <button onClick={handleLogout} className="btn-logout">Sair</button>
@@ -41,16 +37,15 @@ export default function AreaCliente() {
           <p>O que você precisa hoje?</p>
         </div>
 
-        {/* Alerta de Receita (Mockup) */}
+        {/* Banner Alterado */}
         <div className="alert-receita">
-          <p>⚠️ Sua receita vence em 5 dias. Já pensou em renovar?</p>
-          <button>Renovar agora</button>
+          <p>👋 Olá, seja sempre bem-vindo, {userName}!</p>
+          <button onClick={() => alert('Fluxo de Nova Solicitação em construção!')}>Nova solicitação</button>
         </div>
 
-        {/* Grid de Cards */}
         <div className="cards-grid">
-          
-          <div className="card" onClick={() => navigate('/cupons')}>
+          {/* Card Repetir Pedido -> Vai para Histórico */}
+          <div className="card" onClick={() => navigate('/historico')}>
             <div className="card-icon yellow"></div>
             <h3>Repetir Pedido</h3>
             <p>Refaça um pedido anterior em poucos cliques.</p>
@@ -67,7 +62,6 @@ export default function AreaCliente() {
             <h3>Cupons</h3>
             <p>Veja descontos e promoções exclusivas.</p>
           </div>
-
         </div>
       </main>
     </div>
